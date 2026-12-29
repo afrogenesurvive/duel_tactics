@@ -31,9 +31,11 @@ export function checkNonMoveInput(app, player, plyrPullPushed, plyrPullPushedPly
         // BLUNT ATTACK!!
         if (app.keyPressed[player.number - 1].dodge === true) {
           // console.log('start blunt attack');
-          if (player.dodging.countState === true || player.dodging.state === true || app.keyPressed[player.number - 1].dodge === true) {
-            console.log("was dodging, now blunt attacking. cancel dodge. return dodge stamina");
-            player.stamina.current += app.staminaCostRef.dodge.peak;
+          if (player.dodging.countState === true || player.dodging.state === true) {
+            // checkDodge charges stamina when it advances the counter from zero.
+            if (player.dodging.count > 0) {
+              player.stamina.current = Math.min(player.stamina.max, player.stamina.current + app.staminaCostRef.dodge.peak);
+            }
             player.dodging = {
               countState: false,
               state: false,
